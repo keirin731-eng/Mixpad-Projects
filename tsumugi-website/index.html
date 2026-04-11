@@ -110,6 +110,7 @@
       min-height: 100vh;
       padding-top: 60px;
       display: flex;
+      flex-direction: column;
       overflow: hidden;
       background: #000;
     }
@@ -154,6 +155,11 @@
       height: 300px;
       background: radial-gradient(ellipse, rgba(212,175,55,0.08) 0%, transparent 70%);
       pointer-events: none;
+    }
+    .hero-inner {
+      display: flex;
+      flex: 1;
+      min-height: calc(100vh - 60px);
     }
     .hero-content {
       position: relative;
@@ -204,13 +210,13 @@
       letter-spacing: 2px;
     }
 
-    /* ===== CONTACT SECTION ===== */
+    /* ===== CONTACT SECTION (inside hero) ===== */
     .contact-section {
       position: relative;
       z-index: 2;
-      background: #000;
       text-align: center;
-      padding: 60px 20px 80px;
+      padding: 20px 20px 80px;
+      margin-left: 42%;
     }
     .contact-heading {
       font-size: 22px;
@@ -801,6 +807,7 @@
         font-size: 18px;
       }
       .hero { flex-direction: column; min-height: 100vh; }
+      .hero-inner { min-height: 100vh; }
       .hero-image-container {
         position: absolute;
         width: 100%;
@@ -824,6 +831,10 @@
         text-align: center;
         position: relative;
         z-index: 2;
+      }
+      .contact-section {
+        margin-left: 0;
+        padding: 20px 20px 60px;
       }
       .hero-title-main { font-size: 28px; }
       .hero-title-sub { font-size: 24px; }
@@ -882,7 +893,7 @@
     </ul>
   </nav>
 
-  <!-- ===== SECTION 1: HERO ===== -->
+  <!-- ===== SECTION 1: HERO + CONTACT (unified) ===== -->
   <section class="hero">
     <div class="hero-image-container">
       <img src="images/hero-woman.jpg" alt="紬~tumugi~ セラピスト" loading="eager">
@@ -890,37 +901,37 @@
       <div class="hero-image-glow-right"></div>
       <div class="hero-glow-effect"></div>
     </div>
-    <div class="hero-content">
-      <h1 class="hero-title-main">大阪出張メンズエステ</h1>
-      <p class="hero-title-sub">紬~tumugi~</p>
-      <div class="hero-text">
-        数多くの身体を<br>
-        見てきたからこそ、<br>
-        あなたに最適な<br>
-        <span class="hero-text-highlight">『心』へのアプローチ</span><br>
-        を。
+    <div class="hero-inner">
+      <div class="hero-content">
+        <h1 class="hero-title-main">大阪出張メンズエステ</h1>
+        <p class="hero-title-sub">紬~tumugi~</p>
+        <div class="hero-text">
+          数多くの身体を<br>
+          見てきたからこそ、<br>
+          あなたに最適な<br>
+          <span class="hero-text-highlight">『心』へのアプローチ</span><br>
+          を。
+        </div>
+        <p class="hero-subtitle">完全予約制<br>・出張専門</p>
       </div>
-      <p class="hero-subtitle">完全予約制<br>・出張専門</p>
     </div>
-  </section>
-
-  <!-- ===== CONTACT INFO ===== -->
-  <section class="contact-section">
-    <h3 class="contact-heading">ご予約・お問い合わせ</h3>
-    <p class="contact-subtext">
-      お電話・LINE・メッセージなど、<br>
-      ご都合の良い方法でお問い合わせください。
-    </p>
-    <a href="tel:090-5061-7741" class="phone-number">
-      <span class="phone-icon">&#9742;</span>
-      <span>090-5061-7741</span>
-    </a>
-    <p class="contact-note">
-      施術中は電話に出られないことが多いため、<br>
-      その場合は、<a href="https://line.me/R/ti/p/@LINE_ID">LINEでご予約</a>、または<br>
-      メッセージ（ショートメール）をお願いいたします。
-    </p>
-    <a href="https://line.me/R/ti/p/@LINE_ID" class="line-btn">LINEで予約・メッセージする</a>
+    <div class="contact-section">
+      <h3 class="contact-heading">ご予約・お問い合わせ</h3>
+      <p class="contact-subtext">
+        お電話・LINE・メッセージなど、<br>
+        ご都合の良い方法でお問い合わせください。
+      </p>
+      <a href="tel:090-5061-7741" class="phone-number">
+        <span class="phone-icon">&#9742;</span>
+        <span>090-5061-7741</span>
+      </a>
+      <p class="contact-note">
+        施術中は電話に出られないことが多いため、<br>
+        その場合は、<a href="https://line.me/R/ti/p/@LINE_ID">LINEでご予約</a>、または<br>
+        メッセージ（ショートメール）をお願いいたします。
+      </p>
+      <a href="https://line.me/R/ti/p/@LINE_ID" class="line-btn">LINEで予約・メッセージする</a>
+    </div>
   </section>
 
   <!-- ===== SMOOTH TRANSITION ===== -->
