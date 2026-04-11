@@ -718,6 +718,32 @@
       letter-spacing: 1px;
     }
 
+    /* ===== HAMBURGER MENU ===== */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 5px;
+      z-index: 1001;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--gold);
+      transition: all 0.3s;
+    }
+    .hamburger.active span:nth-child(1) {
+      transform: rotate(45deg) translate(5px, 5px);
+    }
+    .hamburger.active span:nth-child(2) {
+      opacity: 0;
+    }
+    .hamburger.active span:nth-child(3) {
+      transform: rotate(-45deg) translate(5px, -5px);
+    }
+
     /* ===== STAR DECORATIONS ===== */
     .star-decoration {
       position: absolute;
@@ -730,7 +756,27 @@
     /* ===== RESPONSIVE ===== */
     @media (max-width: 768px) {
       .navbar { padding: 10px 15px; }
-      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .nav-links {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0,0,0,0.97);
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 30px;
+        z-index: 1000;
+      }
+      .nav-links.open {
+        display: flex;
+      }
+      .nav-links a {
+        font-size: 18px;
+      }
       .hero { flex-direction: column; min-height: auto; }
       .hero-image-container {
         position: relative;
@@ -786,7 +832,12 @@
       <span class="kanji-logo">紬</span>
       <span>TSUMUGI | 出張メンズエステ</span>
     </div>
-    <ul class="nav-links">
+    <div class="hamburger" onclick="document.querySelector('.nav-links').classList.toggle('open'); this.classList.toggle('active');">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+    <ul class="nav-links" onclick="this.classList.remove('open'); document.querySelector('.hamburger').classList.remove('active');">
       <li><a href="#">ホーム</a></li>
       <li><a href="#about">紬について</a></li>
       <li><a href="#price">メニュー・料金</a></li>
