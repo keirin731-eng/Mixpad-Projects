@@ -3,6 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
   <title>紬~tumugi~ | 大阪出張メンズエステ</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -527,6 +530,16 @@
       color: var(--text-muted);
       letter-spacing: 4px;
     }
+    .blog-card-link {
+      text-decoration: none;
+      color: inherit;
+      display: block;
+      transition: opacity 0.3s;
+    }
+    .blog-card-link:hover {
+      opacity: 0.85;
+      color: inherit;
+    }
     .blog-card {
       display: flex;
       gap: 20px;
@@ -764,7 +777,7 @@
     }
 
     /* ===== RESPONSIVE ===== */
-    @media (max-width: 768px) {
+    @media (max-width: 1024px) {
       .navbar { padding: 10px 15px; }
       .hamburger { display: flex; }
       .nav-links {
@@ -864,7 +877,7 @@
       <li><a href="#">ホーム</a></li>
       <li><a href="#about">紬について</a></li>
       <li><a href="#price">メニュー・料金</a></li>
-      <li><a href="#blog">日記</a></li>
+      <li><a href="https://tumugispa.blog/" target="_blank" rel="noopener">日記</a></li>
       <li><a href="https://line.me/R/ti/p/@LINE_ID" class="nav-reserve-btn">ご予約</a></li>
     </ul>
   </nav>
@@ -991,26 +1004,34 @@
         <p>ブログ・新着情報</p>
       </div>
 
-      <div class="blog-card">
-        <div class="blog-card-image">
-          <img src="images/candle.jpg" alt="ブログ記事画像">
+      <a href="https://tumugispa.blog/" class="blog-card-link" target="_blank" rel="noopener">
+        <div class="blog-card">
+          <div class="blog-card-image">
+            <img src="images/candle.jpg" alt="ブログ記事画像">
+          </div>
+          <div class="blog-card-content">
+            <div class="blog-card-date">2026年4月11日</div>
+            <div class="blog-card-title">お客様の声：リンパケアで心身リフレッシュ</div>
+            <div class="blog-card-excerpt">日々の疲れやストレスで凝り固まった身体を、丁寧なリンパケアでほぐしていきます。施術後は「身体が軽くなった」とのお声を多くいただいております...</div>
+          </div>
         </div>
-        <div class="blog-card-content">
-          <div class="blog-card-date">2026年4月11日</div>
-          <div class="blog-card-title">お客様の声：リンパケアで心身リフレッシュ</div>
-          <div class="blog-card-excerpt">日々の疲れやストレスで凝り固まった身体を、丁寧なリンパケアでほぐしていきます。施術後は「身体が軽くなった」とのお声を多くいただいております...</div>
-        </div>
-      </div>
+      </a>
 
-      <div class="blog-card">
-        <div class="blog-card-image">
-          <img src="images/flower.jpg" alt="ブログ記事画像">
+      <a href="https://tumugispa.blog/" class="blog-card-link" target="_blank" rel="noopener">
+        <div class="blog-card">
+          <div class="blog-card-image">
+            <img src="images/flower.jpg" alt="ブログ記事画像">
+          </div>
+          <div class="blog-card-content">
+            <div class="blog-card-date">2026年4月9日</div>
+            <div class="blog-card-title">新しいハーブティー入荷しました</div>
+            <div class="blog-card-excerpt">施術前後のリラックスタイムにお楽しみいただける、新しいハーブティーが入荷しました。心も身体も癒される贅沢なひとときをお過ごしください...</div>
+          </div>
         </div>
-        <div class="blog-card-content">
-          <div class="blog-card-date">2026年4月9日</div>
-          <div class="blog-card-title">新しいハーブティー入荷しました</div>
-          <div class="blog-card-excerpt">施術前後のリラックスタイムにお楽しみいただける、新しいハーブティーが入荷しました。心も身体も癒される贅沢なひとときをお過ごしください...</div>
-        </div>
+      </a>
+
+      <div style="text-align: center; margin-top: 30px;">
+        <a href="https://tumugispa.blog/" class="line-btn" target="_blank" rel="noopener">ブログを見る</a>
       </div>
 
       <div class="blog-pagination">
