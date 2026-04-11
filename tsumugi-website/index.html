@@ -47,9 +47,18 @@
       align-items: center;
       justify-content: space-between;
       padding: 12px 30px;
-      background: rgba(0,0,0,0.92);
       border-bottom: 1px solid rgba(212,175,55,0.15);
+    }
+    .navbar::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0,0,0,0.92);
       backdrop-filter: blur(10px);
+      z-index: -1;
     }
     .nav-logo {
       display: flex;
