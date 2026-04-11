@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>紬~tumugi~ | 大阪出張メンズエステ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+  <style>
+    /* ===== RESET & BASE ===== */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: #000;
+      color: #d4af37;
+      font-family: 'Noto Serif JP', 'Hiragino Mincho ProN', 'Yu Mincho', serif;
+      overflow-x: hidden;
+      line-height: 1.8;
+    }
+    a { color: #d4af37; text-decoration: none; transition: color 0.3s; }
+    a:hover { color: #f0d060; }
+    img { max-width: 100%; display: block; }
+
+    /* ===== COLOR VARIABLES ===== */
+    :root {
+      --gold: #d4af37;
+      --gold-light: #f0d060;
+      --gold-dark: #b8960c;
+      --black: #000000;
+      --dark-bg: #0a0a0a;
+      --dark-card: #111111;
+      --text-gold: #d4af37;
+      --text-light: #e8d5a3;
+      --text-muted: #a09070;
+      --border-gold: #8b7532;
+    }
+
+    /* ===== NAVIGATION ===== */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 30px;
+      background: rgba(0,0,0,0.92);
+      border-bottom: 1px solid rgba(212,175,55,0.15);
+      backdrop-filter: blur(10px);
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--text-light);
+      white-space: nowrap;
+    }
+    .nav-logo .kanji-logo {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      padding: 2px 6px;
+      line-height: 1;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 13px;
+      color: var(--text-light);
+      letter-spacing: 0.5px;
+    }
+    .nav-links a:hover { color: var(--gold-light); }
+    .nav-reserve-btn {
+      border: 1px solid var(--gold);
+      padding: 6px 18px;
+      font-size: 13px;
+      color: var(--gold) !important;
+      border-radius: 2px;
+      transition: all 0.3s;
+    }
+    .nav-reserve-btn:hover {
+      background: var(--gold);
+      color: #000 !important;
+    }
+
+    /* ===== HERO SECTION ===== */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      padding-top: 60px;
+      display: flex;
+      overflow: hidden;
+      background: #000;
+    }
+    .hero-image-container {
+      position: absolute;
+      left: 0;
+      top: 60px;
+      bottom: 0;
+      width: 45%;
+      overflow: hidden;
+    }
+    .hero-image-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      filter: brightness(0.85) contrast(1.05);
+    }
+    .hero-image-glow {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 60%;
+      background: linear-gradient(to top, #000 0%, rgba(0,0,0,0.7) 30%, transparent 100%);
+      pointer-events: none;
+    }
+    .hero-image-glow-right {
+      position: absolute;
+      top: 0;
+      right: -50px;
+      bottom: 0;
+      width: 200px;
+      background: linear-gradient(to left, #000 0%, rgba(0,0,0,0.8) 40%, transparent 100%);
+      pointer-events: none;
+    }
+    .hero-glow-effect {
+      position: absolute;
+      bottom: 10%;
+      left: 30%;
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(ellipse, rgba(212,175,55,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      margin-left: 42%;
+      padding: 80px 40px 60px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      flex: 1;
+    }
+    .hero-title-main {
+      font-size: 42px;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 4px;
+      margin-bottom: 20px;
+      line-height: 1.3;
+    }
+    .hero-title-sub {
+      font-family: 'Cormorant Garamond', 'Noto Serif JP', serif;
+      font-size: 36px;
+      font-weight: 400;
+      color: var(--text-light);
+      letter-spacing: 3px;
+      margin-bottom: 40px;
+    }
+    .hero-text {
+      font-size: 26px;
+      font-weight: 500;
+      line-height: 2;
+      color: var(--text-light);
+      margin-bottom: 10px;
+      text-align: center;
+    }
+    .hero-text-highlight {
+      font-size: 30px;
+      font-weight: 600;
+      color: var(--gold);
+    }
+    .hero-subtitle {
+      font-size: 28px;
+      font-weight: 600;
+      color: var(--gold);
+      text-align: center;
+      margin-top: 20px;
+      margin-bottom: 50px;
+      letter-spacing: 2px;
+    }
+
+    /* ===== CONTACT SECTION ===== */
+    .contact-section {
+      position: relative;
+      z-index: 2;
+      background: #000;
+      text-align: center;
+      padding: 60px 20px 80px;
+    }
+    .contact-heading {
+      font-size: 22px;
+      color: var(--text-light);
+      margin-bottom: 10px;
+      letter-spacing: 2px;
+    }
+    .contact-subtext {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 30px;
+      line-height: 1.8;
+    }
+    .phone-number {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 36px;
+      font-weight: 600;
+      color: var(--gold);
+      margin-bottom: 20px;
+      letter-spacing: 2px;
+    }
+    .phone-icon {
+      font-size: 28px;
+    }
+    .contact-note {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 2;
+      margin-bottom: 40px;
+    }
+    .contact-note a {
+      color: var(--gold);
+      text-decoration: underline;
+    }
+    .line-btn {
+      display: inline-block;
+      padding: 16px 50px;
+      border: 2px solid var(--gold);
+      color: var(--gold);
+      font-size: 16px;
+      font-weight: 500;
+      letter-spacing: 2px;
+      transition: all 0.3s;
+      background: transparent;
+    }
+    .line-btn:hover {
+      background: var(--gold);
+      color: #000;
+    }
+
+    /* ===== TRANSITION GLOW ===== */
+    .section-transition {
+      height: 80px;
+      background: linear-gradient(to bottom, #000 0%, #050505 50%, #0a0a0a 100%);
+      position: relative;
+    }
+    .section-transition::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 2px;
+      height: 40px;
+      background: linear-gradient(to bottom, transparent, var(--gold));
+      opacity: 0.3;
+    }
+
+    /* ===== ABOUT ME SECTION ===== */
+    .about-section {
+      background: linear-gradient(180deg, #0a0a0a 0%, #0d0d0d 50%, #0a0a0a 100%);
+      padding: 80px 20px;
+      position: relative;
+    }
+    .about-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    .about-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 32px;
+      font-weight: 400;
+      color: var(--gold);
+      letter-spacing: 6px;
+      margin-bottom: 20px;
+    }
+    .about-content {
+      max-width: 800px;
+      margin: 0 auto;
+      display: flex;
+      gap: 30px;
+      align-items: flex-start;
+    }
+    .about-image {
+      width: 200px;
+      min-width: 200px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid rgba(212,175,55,0.2);
+    }
+    .about-image img {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      filter: brightness(0.9);
+    }
+    .about-text {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 2;
+    }
+
+    /* ===== PRICE SECTION ===== */
+    .price-section {
+      background: #000;
+      padding: 80px 20px;
+      text-align: center;
+    }
+    .price-header {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      font-weight: 400;
+      color: var(--gold);
+      letter-spacing: 6px;
+      margin-bottom: 50px;
+    }
+    .price-cards {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      max-width: 900px;
+      margin: 0 auto 50px;
+      flex-wrap: wrap;
+    }
+    .price-card {
+      flex: 1;
+      min-width: 220px;
+      max-width: 280px;
+      border: 1px solid var(--border-gold);
+      padding: 30px 20px;
+      position: relative;
+      background: rgba(20,16,8,0.6);
+    }
+    .price-card::before,
+    .price-card::after {
+      content: '';
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      border-color: var(--gold);
+    }
+    .price-card::before {
+      top: 4px;
+      left: 4px;
+      border-top: 1px solid var(--gold);
+      border-left: 1px solid var(--gold);
+    }
+    .price-card::after {
+      bottom: 4px;
+      right: 4px;
+      border-bottom: 1px solid var(--gold);
+      border-right: 1px solid var(--gold);
+    }
+    .price-card-name {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 20px;
+      color: var(--gold);
+      margin-bottom: 20px;
+      letter-spacing: 1px;
+    }
+    .price-card-duration {
+      font-size: 18px;
+      color: var(--text-light);
+      margin-bottom: 5px;
+    }
+    .price-card-price {
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--gold);
+    }
+    .reserve-btn {
+      display: inline-block;
+      padding: 14px 40px;
+      background: linear-gradient(135deg, #d4af37, #b8960c);
+      color: #000;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s;
+      margin-top: 10px;
+    }
+    .reserve-btn:hover {
+      background: linear-gradient(135deg, #f0d060, #d4af37);
+      color: #000;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 20px rgba(212,175,55,0.3);
+    }
+
+    /* ===== SPARKLE ===== */
+    .sparkle {
+      display: inline-block;
+      color: var(--gold);
+      opacity: 0.4;
+      animation: sparkleAnim 3s ease-in-out infinite;
+    }
+    @keyframes sparkleAnim {
+      0%, 100% { opacity: 0.2; transform: scale(0.8); }
+      50% { opacity: 0.6; transform: scale(1.2); }
+    }
+
+    /* ===== MASSAGE / LYMPH SECTION ===== */
+    .massage-section {
+      position: relative;
+      background: #000;
+      overflow: hidden;
+      min-height: 600px;
+      display: flex;
+      align-items: center;
+    }
+    .massage-image-container {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 50%;
+      overflow: hidden;
+    }
+    .massage-image-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.7) contrast(1.1);
+    }
+    .massage-image-overlay {
+      position: absolute;
+      top: 0;
+      right: -30px;
+      bottom: 0;
+      width: 200px;
+      background: linear-gradient(to left, #000 0%, transparent 100%);
+    }
+    .massage-content {
+      position: relative;
+      z-index: 2;
+      margin-left: 48%;
+      padding: 60px 40px;
+    }
+    .massage-title {
+      font-size: 44px;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 30px;
+      line-height: 1.4;
+    }
+    .massage-text {
+      font-family: 'Cormorant Garamond', 'Noto Serif JP', serif;
+      font-size: 28px;
+      font-style: italic;
+      color: var(--text-light);
+      line-height: 1.9;
+    }
+
+    /* ===== BLOG SECTION ===== */
+    .blog-section {
+      background: linear-gradient(180deg, #000 0%, #080808 100%);
+      padding: 80px 20px;
+      position: relative;
+    }
+    .blog-frame {
+      max-width: 800px;
+      margin: 0 auto;
+      border: 1px solid var(--border-gold);
+      padding: 50px 40px;
+      position: relative;
+      background: rgba(10,10,10,0.8);
+    }
+    /* Ornate corner decorations */
+    .blog-frame::before {
+      content: '';
+      position: absolute;
+      top: -2px; left: -2px; right: -2px; bottom: -2px;
+      border: 1px solid rgba(212,175,55,0.1);
+      pointer-events: none;
+    }
+    .corner-tl, .corner-tr, .corner-bl, .corner-br {
+      position: absolute;
+      width: 40px;
+      height: 40px;
+      border-color: var(--gold);
+      opacity: 0.6;
+    }
+    .corner-tl { top: 8px; left: 8px; border-top: 2px solid; border-left: 2px solid; }
+    .corner-tr { top: 8px; right: 8px; border-top: 2px solid; border-right: 2px solid; }
+    .corner-bl { bottom: 8px; left: 8px; border-bottom: 2px solid; border-left: 2px solid; }
+    .corner-br { bottom: 8px; right: 8px; border-bottom: 2px solid; border-right: 2px solid; }
+
+    .blog-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    .blog-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      font-weight: 600;
+      color: var(--text-light);
+      letter-spacing: 4px;
+      margin-bottom: 8px;
+    }
+    .blog-header p {
+      font-size: 14px;
+      color: var(--text-muted);
+      letter-spacing: 4px;
+    }
+    .blog-card {
+      display: flex;
+      gap: 20px;
+      padding: 25px 0;
+      border-bottom: 1px solid rgba(212,175,55,0.1);
+    }
+    .blog-card:last-child { border-bottom: none; }
+    .blog-card-image {
+      width: 120px;
+      min-width: 120px;
+      height: 100px;
+      overflow: hidden;
+      border-radius: 4px;
+    }
+    .blog-card-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .blog-card-content {
+      flex: 1;
+    }
+    .blog-card-date {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+    .blog-card-title {
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--gold);
+      margin-bottom: 8px;
+      line-height: 1.5;
+    }
+    .blog-card-excerpt {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.7;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .blog-pagination {
+      text-align: center;
+      margin-top: 30px;
+    }
+    .blog-pagination span {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--text-muted);
+      margin: 0 4px;
+      opacity: 0.5;
+    }
+    .blog-pagination span.active {
+      background: var(--gold);
+      opacity: 1;
+    }
+
+    /* ===== MUSIC SECTION ===== */
+    .music-section {
+      background: #000;
+      padding: 80px 20px;
+      text-align: center;
+    }
+    .music-header {
+      font-size: 20px;
+      font-weight: 500;
+      color: var(--text-light);
+      letter-spacing: 3px;
+      margin-bottom: 30px;
+    }
+    .music-banner {
+      max-width: 700px;
+      margin: 0 auto 30px;
+      background: linear-gradient(135deg, #d4af37 0%, #f0d060 30%, #d4af37 60%, #b8960c 100%);
+      border-radius: 10px;
+      padding: 30px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 30px;
+      position: relative;
+      overflow: hidden;
+    }
+    .music-banner::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: linear-gradient(135deg, transparent 0%, rgba(255,255,255,0.1) 50%, transparent 100%);
+    }
+    .music-banner-logo {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+    }
+    .music-banner-logo .kanji {
+      font-size: 48px;
+      font-weight: 700;
+      color: #1a1a1a;
+      line-height: 1;
+    }
+    .music-banner-logo .name {
+      font-size: 14px;
+      font-weight: 600;
+      color: #1a1a1a;
+      letter-spacing: 4px;
+    }
+    .music-youtube-icon {
+      position: relative;
+      z-index: 1;
+      width: 50px;
+      height: 50px;
+    }
+    .music-youtube-icon svg {
+      width: 50px;
+      height: 50px;
+    }
+    .music-hand-art {
+      position: relative;
+      z-index: 1;
+      font-size: 60px;
+      color: rgba(26,26,26,0.3);
+      line-height: 1;
+    }
+    .music-text {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 2;
+      margin-bottom: 30px;
+    }
+    .youtube-btn {
+      display: inline-block;
+      padding: 14px 40px;
+      border: 2px solid var(--gold);
+      color: var(--gold);
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: 2px;
+      transition: all 0.3s;
+    }
+    .youtube-btn:hover {
+      background: var(--gold);
+      color: #000;
+    }
+
+    /* ===== FOOTER ===== */
+    .footer {
+      background: #0a0a0a;
+      border-top: 1px solid rgba(212,175,55,0.15);
+      padding: 40px 20px 20px;
+    }
+    .footer-content {
+      max-width: 800px;
+      margin: 0 auto;
+      display: flex;
+      gap: 40px;
+      align-items: flex-start;
+    }
+    .footer-logo {
+      min-width: 80px;
+    }
+    .footer-logo .kanji {
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      padding: 4px 8px;
+      display: inline-block;
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+    .footer-logo .name {
+      font-size: 10px;
+      color: var(--text-muted);
+      letter-spacing: 2px;
+    }
+    .footer-info {
+      flex: 1;
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 2;
+    }
+    .footer-info a {
+      color: var(--text-muted);
+    }
+    .footer-info a:hover {
+      color: var(--gold);
+    }
+    .footer-copyright {
+      text-align: center;
+      margin-top: 30px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(212,175,55,0.1);
+      font-size: 11px;
+      color: var(--text-muted);
+      letter-spacing: 1px;
+    }
+
+    /* ===== STAR DECORATIONS ===== */
+    .star-decoration {
+      position: absolute;
+      color: var(--gold);
+      opacity: 0.15;
+      font-size: 24px;
+      pointer-events: none;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      .navbar { padding: 10px 15px; }
+      .nav-links { display: none; }
+      .hero { flex-direction: column; min-height: auto; }
+      .hero-image-container {
+        position: relative;
+        width: 100%;
+        height: 60vh;
+        top: 0;
+      }
+      .hero-content {
+        margin-left: 0;
+        padding: 40px 20px;
+        text-align: center;
+      }
+      .hero-title-main { font-size: 28px; }
+      .hero-title-sub { font-size: 24px; }
+      .hero-text { font-size: 20px; }
+      .hero-text-highlight { font-size: 24px; }
+      .hero-subtitle { font-size: 22px; }
+      .about-content { flex-direction: column; align-items: center; }
+      .about-image { width: 160px; min-width: 160px; }
+      .price-cards { flex-direction: column; align-items: center; }
+      .massage-section { flex-direction: column; min-height: auto; }
+      .massage-image-container {
+        position: relative;
+        width: 100%;
+        height: 300px;
+      }
+      .massage-content { margin-left: 0; padding: 40px 20px; }
+      .massage-title { font-size: 32px; }
+      .massage-text { font-size: 22px; }
+      .blog-frame { padding: 30px 20px; }
+      .blog-card { flex-direction: column; }
+      .blog-card-image { width: 100%; height: 150px; }
+      .footer-content { flex-direction: column; align-items: center; text-align: center; }
+      .music-banner { flex-wrap: wrap; padding: 20px; }
+    }
+
+    /* ===== SMOOTH GRADIENT TRANSITIONS ===== */
+    .gradient-transition-down {
+      height: 40px;
+      background: linear-gradient(to bottom, #000, #0a0a0a);
+    }
+    .gradient-transition-up {
+      height: 40px;
+      background: linear-gradient(to bottom, #0a0a0a, #000);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== NAVIGATION BAR ===== -->
+  <nav class="navbar">
+    <div class="nav-logo">
+      <span class="kanji-logo">紬</span>
+      <span>TSUMUGI | 出張メンズエステ</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#">ホーム</a></li>
+      <li><a href="#about">紬について</a></li>
+      <li><a href="#price">メニュー・料金</a></li>
+      <li><a href="#blog">日記</a></li>
+      <li><a href="https://line.me/R/ti/p/@LINE_ID" class="nav-reserve-btn">ご予約</a></li>
+    </ul>
+  </nav>
+
+  <!-- ===== SECTION 1: HERO ===== -->
+  <section class="hero">
+    <div class="hero-image-container">
+      <img src="images/hero-woman.jpg" alt="紬~tumugi~ セラピスト" loading="eager">
+      <div class="hero-image-glow"></div>
+      <div class="hero-image-glow-right"></div>
+      <div class="hero-glow-effect"></div>
+    </div>
+    <div class="hero-content">
+      <h1 class="hero-title-main">大阪出張メンズエステ</h1>
+      <p class="hero-title-sub">紬~tumugi~</p>
+      <div class="hero-text">
+        数多くの身体を<br>
+        見てきたからこそ、<br>
+        あなたに最適な<br>
+        <span class="hero-text-highlight">『心』へのアプローチ</span><br>
+        を。
+      </div>
+      <p class="hero-subtitle">完全予約制<br>・出張専門</p>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT INFO ===== -->
+  <section class="contact-section">
+    <h3 class="contact-heading">ご予約・お問い合わせ</h3>
+    <p class="contact-subtext">
+      お電話・LINE・メッセージなど、<br>
+      ご都合の良い方法でお問い合わせください。
+    </p>
+    <div class="phone-number">
+      <span class="phone-icon">&#9742;</span>
+      <span>090-5061-7741</span>
+    </div>
+    <p class="contact-note">
+      施術中は電話に出られないことが多いため、<br>
+      その場合は、<a href="https://line.me/R/ti/p/@LINE_ID">LINEでご予約</a>、または<br>
+      メッセージ（ショートメール）をお願いいたします。
+    </p>
+    <a href="https://line.me/R/ti/p/@LINE_ID" class="line-btn">LINEで予約・メッセージする</a>
+  </section>
+
+  <!-- ===== SMOOTH TRANSITION ===== -->
+  <div class="gradient-transition-down"></div>
+
+  <!-- ===== SECTION 2: ABOUT ME ===== -->
+  <section class="about-section" id="about">
+    <div class="about-header">
+      <h2>ABOUT ME</h2>
+    </div>
+    <div class="about-content">
+      <div class="about-image">
+        <img src="images/about-woman.jpg" alt="セラピスト紹介">
+      </div>
+      <div class="about-text">
+        大手 メンズエステ店での長年の経験を得て 独立。<br>
+        体の凝りの根源を見極める「観察眼」と<br>
+        的確に芯を捉える技術で究極のリラックスを提供します。
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PRICE SECTION ===== -->
+  <section class="price-section" id="price">
+    <h2 class="price-header">PRICE</h2>
+    <div class="price-cards">
+      <div class="price-card">
+        <div class="price-card-name">Standard Course</div>
+        <div class="price-card-duration">60分</div>
+        <div class="price-card-price">¥10,000</div>
+      </div>
+      <div class="price-card">
+        <div class="price-card-name">Premium Course</div>
+        <div class="price-card-duration">90分</div>
+        <div class="price-card-price">¥15,000</div>
+      </div>
+      <div class="price-card">
+        <div class="price-card-name">Royal Course</div>
+        <div class="price-card-duration">120分</div>
+        <div class="price-card-price">¥20,000</div>
+      </div>
+    </div>
+    <a href="https://line.me/R/ti/p/@LINE_ID" class="reserve-btn">ご予約・ご相談はこちら</a>
+    <div style="margin-top: 20px;">
+      <span class="sparkle">&#10022;</span>
+    </div>
+  </section>
+
+  <!-- ===== MASSAGE / LYMPH CARE SECTION ===== -->
+  <section class="massage-section">
+    <div class="massage-image-container">
+      <img src="images/massage.jpg" alt="リンパケア施術">
+      <div class="massage-image-overlay"></div>
+    </div>
+    <div class="massage-content">
+      <h2 class="massage-title">至福のリンパケア</h2>
+      <p class="massage-text">
+        手のひらから伝わる<br>
+        誠心と技術<br>
+        きつめの指圧から<br>
+        フェザータッチまで<br>
+        お客様のご要望に<br>
+        お答えいたします。
+      </p>
+      <div style="text-align: right; margin-top: 10px;">
+        <span class="sparkle">&#10022;</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 3: BLOG ===== -->
+  <section class="blog-section" id="blog">
+    <div class="blog-frame">
+      <div class="corner-tl"></div>
+      <div class="corner-tr"></div>
+      <div class="corner-bl"></div>
+      <div class="corner-br"></div>
+
+      <div class="blog-header">
+        <h2>BLOG / LATEST UPDATES</h2>
+        <p>ブログ・新着情報</p>
+      </div>
+
+      <div class="blog-card">
+        <div class="blog-card-image">
+          <img src="images/candle.jpg" alt="ブログ記事画像">
+        </div>
+        <div class="blog-card-content">
+          <div class="blog-card-date">2026年4月11日</div>
+          <div class="blog-card-title">お客様の声：リンパケアで心身リフレッシュ</div>
+          <div class="blog-card-excerpt">お客様の声：リンパケアで心身リフレッシュ。シャッジなどにまうタにひこと息、あなたの都ととても起きます...</div>
+        </div>
+      </div>
+
+      <div class="blog-card">
+        <div class="blog-card-image">
+          <img src="images/flower.jpg" alt="ブログ記事画像">
+        </div>
+        <div class="blog-card-content">
+          <div class="blog-card-date">2026年4月9日</div>
+          <div class="blog-card-title">新しいハーブティー入荷しました</div>
+          <div class="blog-card-excerpt">新しいハーブティー入荷しました。今日は顔よく、お客様とどの会話も弾みをしいハーブティーへ目指宛します...</div>
+        </div>
+      </div>
+
+      <div class="blog-pagination">
+        <span class="active"></span>
+        <span></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MUSIC CREATION SECTION ===== -->
+  <section class="music-section">
+    <h3 class="music-header">紬's MUSIC CREATION</h3>
+    <div class="music-banner">
+      <div class="music-banner-logo">
+        <div class="kanji">紬</div>
+        <div class="name">TSUMUGI</div>
+      </div>
+      <div class="music-youtube-icon">
+        <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+          <path d="M 43.2 33.9 C 43.2 33.9 42.8 36.6 41.6 37.8 C 40.1 39.4 38.4 39.4 37.6 39.5 C 31.5 39.9 24 39.9 24 39.9 C 24 39.9 14.9 39.8 12.1 39.5 C 11.2 39.4 9.2 39.4 7.7 37.8 C 6.5 36.6 6.1 33.9 6.1 33.9 C 6.1 33.9 5.7 30.7 5.7 27.5 L 5.7 24.5 C 5.7 21.3 6.1 18.1 6.1 18.1 C 6.1 18.1 6.5 15.4 7.7 14.2 C 9.2 12.6 10.9 12.6 11.7 12.5 C 17.8 12.1 24 12.1 24 12.1 L 24 12.1 C 24 12.1 30.2 12.1 36.3 12.5 C 37.1 12.6 38.8 12.6 40.3 14.2 C 41.5 15.4 41.9 18.1 41.9 18.1 C 41.9 18.1 42.3 21.3 42.3 24.5 L 42.3 27.5 C 42.3 30.7 43.2 33.9 43.2 33.9 Z" fill="#FF0000"/>
+          <path d="M 20 31 L 20 19 L 32 25 Z" fill="#FFFFFF"/>
+        </svg>
+      </div>
+      <div class="music-hand-art" style="font-style: italic; opacity: 0.3;">
+        <svg width="80" height="60" viewBox="0 0 80 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M10 50 Q20 30, 40 25 Q55 20, 70 10" stroke="#1a1a1a" stroke-width="1.5" fill="none" opacity="0.4"/>
+          <path d="M40 25 Q50 22, 60 18" stroke="#1a1a1a" stroke-width="1" fill="none" opacity="0.3"/>
+          <path d="M38 28 Q48 30, 55 25" stroke="#1a1a1a" stroke-width="1" fill="none" opacity="0.3"/>
+          <circle cx="70" cy="10" r="2" fill="#1a1a1a" opacity="0.2"/>
+          <circle cx="60" cy="18" r="1.5" fill="#1a1a1a" opacity="0.2"/>
+        </svg>
+      </div>
+    </div>
+    <p class="music-text">
+      趣味で音楽創作・PV制作も行っています。<br>
+      私のもう一つの表現、音楽の世界もぜひご覧ください。
+    </p>
+    <a href="https://www.youtube.com/@karry-x4h" class="youtube-btn" target="_blank" rel="noopener">YouTubeチャンネルを見る</a>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-logo">
+        <span class="kanji">紬</span><br>
+        <span class="name">TSUMUGI</span>
+      </div>
+      <div class="footer-info">
+        営業時間：要確認（<a href="https://line.me/R/ti/p/@LINE_ID">LINEにてご確認ください</a>）<br>
+        対面エリア：大阪市・枚方周辺（詳細はお問い合わせ）<br>
+        <a href="https://www.youtube.com/@karry-x4h" target="_blank" rel="noopener">YouTube</a> | <a href="https://line.me/R/ti/p/@LINE_ID">LINE</a>
+      </div>
+    </div>
+    <div class="footer-copyright">
+      &copy; 2026 紬 (つむぎ) All Rights Reserved.
+    </div>
+  </footer>
+
+</body>
+</html>
