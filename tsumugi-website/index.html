@@ -806,32 +806,36 @@
       .nav-links a {
         font-size: 18px;
       }
-      .hero { flex-direction: column; min-height: 100vh; }
-      .hero-inner { min-height: 100vh; }
+      .hero { flex-direction: column; min-height: auto; }
+      .hero-inner { min-height: auto; display: block; }
       .hero-image-container {
-        position: absolute;
+        position: relative;
         width: 100%;
-        height: 100%;
+        height: auto;
         top: 0;
         left: 0;
       }
       .hero-image-container img {
         object-position: top center;
+        width: 100%;
+        height: auto;
+        object-fit: contain;
       }
       .hero-image-glow {
-        height: 50%;
+        height: 30%;
       }
       .hero-image-glow-right {
         display: none;
       }
       .hero-content {
         margin-left: 0;
-        padding: 40px 20px;
-        padding-top: 60vh;
+        padding: 30px 20px;
         text-align: center;
         position: relative;
         z-index: 2;
       }
+      .hero-title-main { display: none; }
+      .hero-title-sub { display: none; }
       .contact-section {
         margin-left: 0;
         padding: 20px 20px 60px;
