@@ -488,7 +488,7 @@
           const date = new Date(post.date);
           const dateStr = `${date.getFullYear()}年${date.getMonth() + 1}月${date.getDate()}日`;
 
-          // Extract images from post content
+          // Extract images from post content (safe: parsed by browser DOM)
           const tempDiv = document.createElement('div');
           tempDiv.innerHTML = post.content.rendered;
           const images = tempDiv.querySelectorAll('img');
@@ -496,13 +496,12 @@
           images.forEach(img => {
             const src = img.getAttribute('src');
             if (src && !src.includes('wp-emoji') && !src.includes('gravatar')) {
-              // Use medium size if available
               const mediumSrc = src.replace(/\?w=\d+/, '?w=400');
               imageUrls.push(mediumSrc);
             }
           });
 
-          // Get excerpt text (strip HTML)
+          // Get excerpt text safely (textContent strips HTML)
           const excerptDiv = document.createElement('div');
           excerptDiv.innerHTML = post.excerpt.rendered;
           let excerptText = excerptDiv.textContent.trim();
@@ -510,38 +509,73 @@
             excerptText = excerptText.substring(0, 200) + '...';
           }
 
+          // Get title text safely
+          const titleDiv = document.createElement('div');
+          titleDiv.innerHTML = post.title.rendered;
+          const titleText = titleDiv.textContent;
+
+          // Build post element using safe DOM APIs (no innerHTML with user data)
           const postEl = document.createElement('article');
           postEl.className = 'blog-post';
 
-          let imagesHTML = '';
+          const dateEl = document.createElement('div');
+          dateEl.className = 'blog-post-date';
+          dateEl.textContent = dateStr;
+          postEl.appendChild(dateEl);
+
+          const titleEl = document.createElement('h2');
+          titleEl.className = 'blog-post-title';
+          const titleLink = document.createElement('a');
+          titleLink.href = post.link;
+          titleLink.target = '_blank';
+          titleLink.rel = 'noopener';
+          titleLink.textContent = titleText;
+          titleEl.appendChild(titleLink);
+          postEl.appendChild(titleEl);
+
           if (imageUrls.length > 0) {
-            const displayImages = imageUrls.slice(0, 4);
-            imagesHTML = '<div class="blog-post-images">';
-            displayImages.forEach(url => {
-              imagesHTML += `<img src="${url}" alt="ブログ画像" loading="lazy">`;
+            const imagesDiv = document.createElement('div');
+            imagesDiv.className = 'blog-post-images';
+            imageUrls.slice(0, 4).forEach(url => {
+              const img = document.createElement('img');
+              img.src = url;
+              img.alt = 'ブログ画像';
+              img.loading = 'lazy';
+              imagesDiv.appendChild(img);
             });
-            imagesHTML += '</div>';
+            postEl.appendChild(imagesDiv);
           }
 
-          postEl.innerHTML = `
-            <div class="blog-post-date">${dateStr}</div>
-            <h2 class="blog-post-title"><a href="${post.link}" target="_blank" rel="noopener">${post.title.rendered}</a></h2>
-            ${imagesHTML}
-            <p class="blog-post-excerpt">${excerptText}</p>
-            <a href="${post.link}" class="blog-post-read-more" target="_blank" rel="noopener">続きを読む →</a>
-          `;
+          const excerptEl = document.createElement('p');
+          excerptEl.className = 'blog-post-excerpt';
+          excerptEl.textContent = excerptText;
+          postEl.appendChild(excerptEl);
+
+          const readMoreLink = document.createElement('a');
+          readMoreLink.href = post.link;
+          readMoreLink.className = 'blog-post-read-more';
+          readMoreLink.target = '_blank';
+          readMoreLink.rel = 'noopener';
+          readMoreLink.textContent = '続きを読む →';
+          postEl.appendChild(readMoreLink);
 
           container.appendChild(postEl);
         });
 
       } catch (error) {
         loading.style.display = 'none';
-        container.innerHTML = `
-          <div class="blog-error">
-            <p>ブログの読み込みに失敗しました</p>
-            <a href="${SITE_URL}" target="_blank" rel="noopener">WordPress ブログを直接開く →</a>
-          </div>
-        `;
+        const errorDiv = document.createElement('div');
+        errorDiv.className = 'blog-error';
+        const errorP = document.createElement('p');
+        errorP.textContent = 'ブログの読み込みに失敗しました';
+        errorDiv.appendChild(errorP);
+        const errorLink = document.createElement('a');
+        errorLink.href = SITE_URL;
+        errorLink.target = '_blank';
+        errorLink.rel = 'noopener';
+        errorLink.textContent = 'WordPress ブログを直接開く →';
+        errorDiv.appendChild(errorLink);
+        container.appendChild(errorDiv);
       }
     }
 
