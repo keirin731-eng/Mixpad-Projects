@@ -873,6 +873,24 @@
       height: 40px;
       background: linear-gradient(to bottom, #0a0a0a, #000);
     }
+
+    /* ===== BLOG CARD PLACEHOLDER & SPINNER ===== */
+    .blog-card-placeholder-img {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #111 0%, #1a1a0a 100%);
+      border: 1px solid rgba(212,175,55,0.15);
+      border-radius: 4px;
+      color: var(--gold);
+      font-size: 28px;
+      opacity: 0.5;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
   </style>
 </head>
 <body>
@@ -1019,31 +1037,13 @@
         <p>ブログ・新着情報</p>
       </div>
 
-            <a href="blog.html" class="blog-card-link">
-              <div class="blog-card">
-                <div class="blog-card-image">
-                  <img src="images/about-woman.jpg" alt="紬~tumugi~ セラピスト">
-          </div>
-          <div class="blog-card-content">
-            <div class="blog-card-date">2026年4月11日</div>
-            <div class="blog-card-title">大阪出張メンズエステ 紬~tumugi~ オープン</div>
-            <div class="blog-card-excerpt">大手メンズエステ店での長年の経験を活かし、出張専門のメンズエステ「紬~tumugi~」をオープンしました。完全予約制で、お客様一人ひとりに合わせた施術をお届けします。</div>
-          </div>
+      <!-- Blog cards populated dynamically from WordPress API -->
+      <div id="homepage-blog-cards">
+        <div style="text-align: center; padding: 30px 0;">
+          <div style="width: 30px; height: 30px; border: 2px solid rgba(212,175,55,0.2); border-top-color: var(--gold); border-radius: 50%; margin: 0 auto; animation: spin 1s linear infinite;"></div>
+          <p style="font-size: 13px; color: var(--text-muted); margin-top: 10px; letter-spacing: 1px;">読み込み中...</p>
         </div>
-      </a>
-
-            <a href="blog.html" class="blog-card-link">
-              <div class="blog-card">
-                <div class="blog-card-image">
-                  <img src="images/massage.jpg" alt="リンパケア施術">
-          </div>
-          <div class="blog-card-content">
-            <div class="blog-card-date">2026年4月9日</div>
-            <div class="blog-card-title">至福のリンパケアで心身をリフレッシュ</div>
-            <div class="blog-card-excerpt">きつめの指圧からフェザータッチまで、お客様のご要望に合わせた施術を行います。日々の疲れやストレスで凝り固まった身体を、丁寧にほぐしていきます。</div>
-          </div>
-        </div>
-      </a>
+      </div>
 
       <div style="text-align: center; margin-top: 30px;">
         <a href="blog.html" class="line-btn">ブログを見る</a>
@@ -1104,6 +1104,137 @@
       &copy; 2026 紬 (つむぎ) All Rights Reserved.
     </div>
   </footer>
+
+  <script>
+    (function() {
+      const WP_API = 'https://public-api.wordpress.com/wp/v2/sites/tumugispa.wordpress.com';
+      const container = document.getElementById('homepage-blog-cards');
+      if (!container) return;
+
+      fetch(WP_API + '/posts?per_page=2&_embed')
+        .then(function(res) { if (!res.ok) throw new Error('API error'); return res.json(); })
+        .then(function(posts) {
+          container.innerHTML = '';
+          if (posts.length === 0) {
+            container.innerHTML = '<p style="text-align:center;color:var(--text-muted);">まだ記事がありません</p>';
+            return;
+          }
+          posts.forEach(function(post) {
+            var date = new Date(post.date);
+            var dateStr = date.getFullYear() + '年' + (date.getMonth() + 1) + '月' + date.getDate() + '日';
+
+            // Extract first image from post content
+            var tempDiv = document.createElement('div');
+            tempDiv.innerHTML = post.content.rendered;
+            var imgs = tempDiv.querySelectorAll('img');
+            var imageUrl = null;
+            for (var i = 0; i < imgs.length; i++) {
+              var src = imgs[i].getAttribute('src');
+              if (src && src.indexOf('wp-emoji') === -1 && src.indexOf('gravatar') === -1) {
+                imageUrl = src.replace(/\?w=\d+/, '?w=300');
+                break;
+              }
+            }
+
+            // Get title text safely
+            var titleDiv = document.createElement('div');
+            titleDiv.innerHTML = post.title.rendered;
+            var titleText = titleDiv.textContent;
+
+            // Get excerpt text safely
+            var excerptDiv = document.createElement('div');
+            excerptDiv.innerHTML = post.excerpt.rendered;
+            var excerptText = excerptDiv.textContent.trim();
+            if (excerptText.length > 80) excerptText = excerptText.substring(0, 80) + '...';
+
+            // Build card using safe DOM APIs
+            var link = document.createElement('a');
+            link.href = 'blog.html';
+            link.className = 'blog-card-link';
+
+            var card = document.createElement('div');
+            card.className = 'blog-card';
+
+            var imgContainer = document.createElement('div');
+            imgContainer.className = 'blog-card-image';
+            if (imageUrl) {
+              var img = document.createElement('img');
+              img.src = imageUrl;
+              img.alt = titleText;
+              img.loading = 'lazy';
+              imgContainer.appendChild(img);
+            } else {
+              var placeholder = document.createElement('div');
+              placeholder.className = 'blog-card-placeholder-img';
+              placeholder.textContent = '紬';
+              imgContainer.appendChild(placeholder);
+            }
+            card.appendChild(imgContainer);
+
+            var content = document.createElement('div');
+            content.className = 'blog-card-content';
+
+            var dateEl = document.createElement('div');
+            dateEl.className = 'blog-card-date';
+            dateEl.textContent = dateStr;
+            content.appendChild(dateEl);
+
+            var titleEl = document.createElement('div');
+            titleEl.className = 'blog-card-title';
+            titleEl.textContent = titleText;
+            content.appendChild(titleEl);
+
+            var excerptEl = document.createElement('div');
+            excerptEl.className = 'blog-card-excerpt';
+            excerptEl.textContent = excerptText;
+            content.appendChild(excerptEl);
+
+            card.appendChild(content);
+            link.appendChild(card);
+            container.appendChild(link);
+          });
+        })
+        .catch(function() {
+          // Fallback to static cards if API fails
+          container.innerHTML = '';
+          var fallbackData = [
+            { date: '2026年4月11日', title: '大阪出張メンズエステ 紬~tumugi~ オープン', excerpt: '完全予約制で、お客様一人ひとりに合わせた施術をお届けします。', img: 'images/about-woman.jpg' },
+            { date: '2026年4月9日', title: '至福のリンパケアで心身をリフレッシュ', excerpt: '日々の疲れやストレスで凝り固まった身体を丁寧にほぐしていきます。', img: 'images/massage.jpg' }
+          ];
+          fallbackData.forEach(function(item) {
+            var link = document.createElement('a');
+            link.href = 'blog.html';
+            link.className = 'blog-card-link';
+            var card = document.createElement('div');
+            card.className = 'blog-card';
+            var imgContainer = document.createElement('div');
+            imgContainer.className = 'blog-card-image';
+            var img = document.createElement('img');
+            img.src = item.img;
+            img.alt = item.title;
+            imgContainer.appendChild(img);
+            card.appendChild(imgContainer);
+            var content = document.createElement('div');
+            content.className = 'blog-card-content';
+            var dateEl = document.createElement('div');
+            dateEl.className = 'blog-card-date';
+            dateEl.textContent = item.date;
+            content.appendChild(dateEl);
+            var titleEl = document.createElement('div');
+            titleEl.className = 'blog-card-title';
+            titleEl.textContent = item.title;
+            content.appendChild(titleEl);
+            var excerptEl = document.createElement('div');
+            excerptEl.className = 'blog-card-excerpt';
+            excerptEl.textContent = item.excerpt;
+            content.appendChild(excerptEl);
+            card.appendChild(content);
+            link.appendChild(card);
+            container.appendChild(link);
+          });
+        });
+    })();
+  </script>
 
 </body>
 </html>
