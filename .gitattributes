@@ -1,2 +1,78 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+#
+# MixPad project files — always treat as binary to prevent corruption
+#
+*.mpdp binary
+
+#
+# Audio formats supported by MixPad
+#
+*.wav binary
+*.mp3 binary
+*.mp2 binary
+*.mpga binary
+*.ogg binary
+*.flac binary
+*.aac binary
+*.m4a binary
+*.wma binary
+*.aif binary
+*.aiff binary
+*.aifc binary
+*.au binary
+*.raw binary
+*.vox binary
+*.voc binary
+*.gsm binary
+*.amr binary
+*.spx binary
+*.ape binary
+*.mpc binary
+*.wv binary
+*.shn binary
+*.ra binary
+*.ram binary
+*.rm binary
+*.rmj binary
+*.caf binary
+*.mid binary
+*.smf binary
+*.act binary
+*.rcd binary
+*.rec binary
+*.dct binary
+*.dss binary
+*.ds2 binary
+*.moh binary
+*.cda binary
+
+#
+# Video formats supported by MixPad
+#
+*.avi binary
+*.mpg binary
+*.mpeg binary
+*.wmv binary
+*.asf binary
+*.mov binary
+*.3gp binary
+*.mod binary
+*.flv binary
+*.mkv binary
+*.swf binary
+*.mp4 binary
+
+#
+# Common image formats (album art, project assets)
+#
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.bmp binary
+*.ico binary
+*.tif binary
+*.tiff binary
+*.webp binary
